@@ -3,8 +3,9 @@ Test watsonx authentication endpoints
 """
 import requests
 import json
+from decouple import config
 
-BASE_URL = "http://localhost:8000"
+BASE_URL = config('TEST_BASE_URL', default="http://localhost:8000")
 
 def test_config_endpoint():
     """Test /api/watsonx/config"""
@@ -42,7 +43,7 @@ def test_token_endpoint():
 
 def test_ngrok_endpoints():
     """Test through ngrok"""
-    ngrok_url = "https://a81732fd9347.ngrok-free.app"
+    ngrok_url = config('TEST_NGROK_URL', default="https://a81732fd9347.ngrok-free.app")
     headers = {'ngrok-skip-browser-warning': 'true'}
     
     print(f"\nTesting through ngrok: {ngrok_url}...")

@@ -113,3 +113,53 @@ You can also use the provided scripts in `portflow-agent/` for specific testing 
 
 - `test_all_endpoints.py`: Tests API endpoints.
 - `test_watsonx_auth.py`: Tests Watsonx authentication.
+
+## 🚀 Deployment on Render
+
+This project is configured for easy deployment on Render.
+
+### Prerequisites
+
+- A [Render account](https://render.com)
+- Your code pushed to GitHub
+
+### Deployment Steps
+
+1. **Connect your GitHub repository** to Render
+
+2. **Render will automatically detect** the `render.yaml` configuration file
+
+3. **Set the following environment variables** in Render Dashboard:
+   - `SECRET_KEY`: Generate a secure Django secret key
+   - `DEBUG`: Set to `False` for production
+   - `WO_API_KEY`: Your Watson Orchestrate API key
+   - `WO_INSTANCE`: Your Watson Orchestrate instance URL
+   - `WATSONX_ORCHESTRATION_ID`: Your orchestration ID
+   - `WATSONX_AGENT_ID`: Your agent ID
+   - `WATSONX_SECRET_KEY`: JWT secret for token generation
+   - `ALLOWED_HOSTS`: Your Render domain (e.g., `portflow-backend.onrender.com`)
+   - `CORS_ALLOWED_ORIGINS`: Your frontend domain(s)
+
+4. **Render will automatically**:
+   - Install Python 3.13.4
+   - Install dependencies from `requirements.txt`
+   - Run migrations
+   - Collect static files
+   - Start the application with Gunicorn
+
+5. **Database**: Render will provision a PostgreSQL database automatically based on the `render.yaml` configuration
+
+### Build Configuration
+
+The deployment uses:
+- `build.sh`: Build script that installs dependencies and runs migrations
+- `gunicorn`: WSGI HTTP server for production
+- `whitenoise`: Serves static files efficiently
+- `dj-database-url`: Parses the PostgreSQL connection string
+
+### Important Notes
+
+- The application will use PostgreSQL in production (via `DATABASE_URL`)
+- SQLite is used for local development
+- Static files are served via WhiteNoise
+- All sensitive configuration should be in environment variables, not hardcoded

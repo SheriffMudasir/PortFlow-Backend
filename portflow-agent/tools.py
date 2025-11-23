@@ -8,9 +8,10 @@ import os
 
 import requests
 from ibm_watsonx_orchestrate.agent_builder.tools import tool
+from decouple import config
 
 
-API_BASE = os.getenv("API_BASE", "http://127.0.0.1:8000/api")
+API_BASE = config("API_BASE", default="http://127.0.0.1:8000/api")
 
 
 @tool

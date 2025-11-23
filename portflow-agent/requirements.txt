@@ -4,6 +4,7 @@ python-decouple
 ibm-watsonx-orchestrate
 psycopg2-binary
 uvicorn
+gunicorn
 requests
 django-cors-headers
 PyMuPDF
@@ -11,3 +12,5 @@ Pillow
 pytesseract
 python-multipart
 PyJWT
+whitenoise
+dj-database-url

@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: portflow-backend
+    env: python
+    region: oregon
+    buildCommand: "./build.sh"
+    startCommand: "cd portflow-agent && gunicorn portflow_backend.wsgi:application --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.4
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: DATABASE_URL
+        fromDatabase:
+          name: portflow-db
+          property: connectionString
+      - key: WO_API_KEY
+        sync: false
+      - key: WO_INSTANCE
+        sync: false
+      - key: WATSONX_ORCHESTRATION_ID
+        sync: false
+      - key: WATSONX_AGENT_ID
+        sync: false
+      - key: WATSONX_HOST_URL
+        value: https://dl.watson-orchestrate.ibm.com
+      - key: WATSONX_SECRET_KEY
+        sync: false
+      - key: API_BASE
+        value: https://portflow-backend.onrender.com/api
+      - key: ALLOWED_HOSTS
+        value: portflow-backend.onrender.com,*.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://your-frontend-domain.com
+
+databases:
+  - name: portflow-db
+    databaseName: portflow
+    user: portflow
+    region: oregon
