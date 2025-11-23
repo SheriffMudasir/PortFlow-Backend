@@ -130,6 +130,7 @@ This project is configured for easy deployment on Render.
 2. **Render will automatically detect** the `render.yaml` configuration file
 
 3. **Set the following environment variables** in Render Dashboard:
+
    - `SECRET_KEY`: Generate a secure Django secret key
    - `DEBUG`: Set to `False` for production
    - `WO_API_KEY`: Your Watson Orchestrate API key
@@ -141,6 +142,7 @@ This project is configured for easy deployment on Render.
    - `CORS_ALLOWED_ORIGINS`: Your frontend domain(s)
 
 4. **Render will automatically**:
+
    - Install Python 3.13.4
    - Install dependencies from `requirements.txt`
    - Run migrations
@@ -152,6 +154,7 @@ This project is configured for easy deployment on Render.
 ### Build Configuration
 
 The deployment uses:
+
 - `build.sh`: Build script that installs dependencies and runs migrations
 - `gunicorn`: WSGI HTTP server for production
 - `whitenoise`: Serves static files efficiently
