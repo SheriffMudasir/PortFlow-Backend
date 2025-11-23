@@ -1107,8 +1107,12 @@
                    },
     "servers":  [
                     {
-                        "url":  "https://22aac83d5243.ngrok-free.app",
-                        "description":  "PortFlow Backend API (ngrok tunnel)"
+                        "url":  "https://portflow-backend.onrender.com",
+                        "description":  "PortFlow Backend API (Production)"
+                    },
+                    {
+                        "url":  "http://127.0.0.1:8000",
+                        "description":  "PortFlow Backend API (Local Development)"
                     }
                 ]
 }
